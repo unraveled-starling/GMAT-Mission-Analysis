@@ -30,5 +30,3 @@ Electric propulsion system modelling, spacecraft hardware configuration and fini
 The simulations are based on official NASA GMAT documentation and tutorials. Relevant tutorial references and implementation details are provided within individual project directories.
 
 ---
-
-*Technical portfolio — projects under development.*
