@@ -1,0 +1,479 @@
+%General Mission Analysis Tool(GMAT) Script
+%Created: 2026-12-18 20:37:22
+
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+
+Create Spacecraft MAVEN;
+MAVEN.DateFormat = UTCGregorian;
+MAVEN.Epoch = '18 Nov 2013 20:26:24.315';
+MAVEN.CoordinateSystem = EarthMJ2000Eq;
+MAVEN.DisplayStateType = Keplerian;
+MAVEN.SMA = -32593.21599272785;
+MAVEN.ECC = 1.202872548116186;
+MAVEN.INC = 28.80241266404142;
+MAVEN.RAAN = 173.9693759331483;
+MAVEN.AOP = 240.9696529532764;
+MAVEN.TA = 359.9465533778069;
+MAVEN.DryMass = 850;
+MAVEN.Cd = 2.2;
+MAVEN.Cr = 1.8;
+MAVEN.DragArea = 15;
+MAVEN.SRPArea = 1;
+MAVEN.SPADDragScaleFactor = 1;
+MAVEN.SPADSRPScaleFactor = 1;
+MAVEN.AtmosDensityScaleFactor = 1;
+MAVEN.ExtendedMassPropertiesModel = 'None';
+MAVEN.Tanks = {MainTank};
+MAVEN.NAIFId = -10000001;
+MAVEN.NAIFIdReferenceFrame = -9000001;
+MAVEN.OrbitColor = Red;
+MAVEN.TargetColor = Teal;
+MAVEN.OrbitErrorCovariance = [ 1e+70 0 0 0 0 0 ; 0 1e+70 0 0 0 0 ; 0 0 1e+70 0 0 0 ; 0 0 0 1e+70 0 0 ; 0 0 0 0 1e+70 0 ; 0 0 0 0 0 1e+70 ];
+MAVEN.CdSigma = 1e+70;
+MAVEN.CrSigma = 1e+70;
+MAVEN.Id = 'SatId';
+MAVEN.Attitude = CoordinateSystemFixed;
+MAVEN.SPADSRPInterpolationMethod = Bilinear;
+MAVEN.SPADSRPScaleFactorSigma = 1e+70;
+MAVEN.SPADDragInterpolationMethod = Bilinear;
+MAVEN.SPADDragScaleFactorSigma = 1e+70;
+MAVEN.AtmosDensityScaleFactorSigma = 1e+70;
+MAVEN.ModelFile = 'aura.3ds';
+MAVEN.ModelOffsetX = 0;
+MAVEN.ModelOffsetY = 0;
+MAVEN.ModelOffsetZ = 0;
+MAVEN.ModelRotationX = 0;
+MAVEN.ModelRotationY = 0;
+MAVEN.ModelRotationZ = 0;
+MAVEN.ModelScale = 1;
+MAVEN.AttitudeDisplayStateType = 'Quaternion';
+MAVEN.AttitudeRateDisplayStateType = 'AngularVelocity';
+MAVEN.AttitudeCoordinateSystem = EarthMJ2000Eq;
+MAVEN.EulerAngleSequence = '321';
+
+%----------------------------------------
+%---------- Hardware Components
+%----------------------------------------
+
+Create ChemicalTank MainTank;
+MainTank.DirectionX = 0;
+MainTank.DirectionY = 0;
+MainTank.DirectionZ = 1;
+MainTank.SecondDirectionX = 0;
+MainTank.SecondDirectionY = -1;
+MainTank.SecondDirectionZ = 0;
+MainTank.HWOriginInBCSX = 0;
+MainTank.HWOriginInBCSY = 0;
+MainTank.HWOriginInBCSZ = 0;
+MainTank.AllowNegativeFuelMass = false;
+MainTank.FuelMass = 1718;
+MainTank.FuelCenterOfMassX = 0;
+MainTank.FuelCenterOfMassY = 0;
+MainTank.FuelCenterOfMassZ = 0;
+MainTank.FuelMomentOfInertiaXX = 99;
+MainTank.FuelMomentOfInertiaXY = 0;
+MainTank.FuelMomentOfInertiaXZ = 0;
+MainTank.FuelMomentOfInertiaYY = 99;
+MainTank.FuelMomentOfInertiaYZ = 0;
+MainTank.FuelMomentOfInertiaZZ = 99;
+MainTank.Pressure = 5000;
+MainTank.Temperature = 20;
+MainTank.RefTemperature = 20;
+MainTank.Volume = 2;
+MainTank.FuelDensity = 1000;
+MainTank.PressureModel = PressureRegulated;
+
+%----------------------------------------
+%---------- ForceModels
+%----------------------------------------
+
+Create ForceModel NearMars_ForceModel;
+NearMars_ForceModel.CentralBody = Earth;
+NearMars_ForceModel.PrimaryBodies = {Earth};
+NearMars_ForceModel.Drag = None;
+NearMars_ForceModel.SRP = Off;
+NearMars_ForceModel.RelativisticCorrection = Off;
+NearMars_ForceModel.ErrorControl = RSSStep;
+NearMars_ForceModel.GravityField.Earth.Degree = 4;
+NearMars_ForceModel.GravityField.Earth.Order = 4;
+NearMars_ForceModel.GravityField.Earth.StmLimit = 100;
+NearMars_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+NearMars_ForceModel.GravityField.Earth.TideModel = 'None';
+
+Create ForceModel NearEarth_ForceModel;
+NearEarth_ForceModel.CentralBody = Earth;
+NearEarth_ForceModel.PrimaryBodies = {Earth};
+NearEarth_ForceModel.PointMasses = {Luna, Sun};
+NearEarth_ForceModel.Drag = None;
+NearEarth_ForceModel.SRP = On;
+NearEarth_ForceModel.RelativisticCorrection = Off;
+NearEarth_ForceModel.ErrorControl = RSSStep;
+NearEarth_ForceModel.GravityField.Earth.Degree = 8;
+NearEarth_ForceModel.GravityField.Earth.Order = 8;
+NearEarth_ForceModel.GravityField.Earth.StmLimit = 100;
+NearEarth_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+NearEarth_ForceModel.GravityField.Earth.TideModel = 'None';
+NearEarth_ForceModel.SRP.Flux = 1367;
+NearEarth_ForceModel.SRP.SRPModel = Spherical;
+NearEarth_ForceModel.SRP.Nominal_Sun = 149597870.691;
+
+Create ForceModel DeepSpace_ForceModel;
+DeepSpace_ForceModel.CentralBody = Sun;
+DeepSpace_ForceModel.PointMasses = {Earth, Jupiter, Luna, Mars, Neptune, Saturn, Sun, Uranus, Venus};
+DeepSpace_ForceModel.Drag = None;
+DeepSpace_ForceModel.SRP = On;
+DeepSpace_ForceModel.RelativisticCorrection = Off;
+DeepSpace_ForceModel.ErrorControl = RSSStep;
+DeepSpace_ForceModel.SRP.Flux = 1367;
+DeepSpace_ForceModel.SRP.SRPModel = Spherical;
+DeepSpace_ForceModel.SRP.Nominal_Sun = 149597870.691;
+
+Create ForceModel Propagator1_ForceModel;
+Propagator1_ForceModel.CentralBody = Mars;
+Propagator1_ForceModel.PrimaryBodies = {Mars};
+Propagator1_ForceModel.PointMasses = {Sun};
+Propagator1_ForceModel.Drag = None;
+Propagator1_ForceModel.SRP = On;
+Propagator1_ForceModel.RelativisticCorrection = Off;
+Propagator1_ForceModel.ErrorControl = RSSStep;
+Propagator1_ForceModel.GravityField.Mars.Degree = 8;
+Propagator1_ForceModel.GravityField.Mars.Order = 8;
+Propagator1_ForceModel.GravityField.Mars.StmLimit = 100;
+Propagator1_ForceModel.GravityField.Mars.PotentialFile = 'Mars50c.cof';
+Propagator1_ForceModel.GravityField.Mars.TideModel = 'None';
+Propagator1_ForceModel.SRP.Flux = 1367;
+Propagator1_ForceModel.SRP.SRPModel = Spherical;
+Propagator1_ForceModel.SRP.Nominal_Sun = 149597870.691;
+
+%----------------------------------------
+%---------- Propagators
+%----------------------------------------
+
+Create Propagator NearEarth;
+NearEarth.FM = NearEarth_ForceModel;
+NearEarth.Type = RungeKutta89;
+NearEarth.InitialStepSize = 600;
+NearEarth.Accuracy = 1e-13;
+NearEarth.MinStep = 0;
+NearEarth.MaxStep = 600;
+NearEarth.MaxStepAttempts = 50;
+NearEarth.StopIfAccuracyIsViolated = true;
+
+Create Propagator DeepSpace;
+DeepSpace.FM = DeepSpace_ForceModel;
+DeepSpace.Type = PrinceDormand78;
+DeepSpace.InitialStepSize = 600;
+DeepSpace.Accuracy = 1e-12;
+DeepSpace.MinStep = 0;
+DeepSpace.MaxStep = 864000;
+DeepSpace.MaxStepAttempts = 50;
+DeepSpace.StopIfAccuracyIsViolated = true;
+
+Create Propagator NearMars;
+NearMars.FM = Propagator1_ForceModel;
+NearMars.Type = PrinceDormand78;
+NearMars.InitialStepSize = 600;
+NearMars.Accuracy = 1e-12;
+NearMars.MinStep = 0;
+NearMars.MaxStep = 86400;
+NearMars.MaxStepAttempts = 50;
+NearMars.StopIfAccuracyIsViolated = true;
+
+%----------------------------------------
+%---------- Burns
+%----------------------------------------
+
+Create ImpulsiveBurn TCM;
+TCM.CoordinateSystem = Local;
+TCM.Origin = Earth;
+TCM.Axes = VNB;
+TCM.Element1 = 0;
+TCM.Element2 = 0;
+TCM.Element3 = 0;
+TCM.DecrementMass = true;
+TCM.Tank = {MainTank};
+TCM.Isp = 300;
+TCM.GravitationalAccel = 9.81;
+
+Create ImpulsiveBurn MOI;
+MOI.CoordinateSystem = Local;
+MOI.Origin = Mars;
+MOI.Axes = VNB;
+MOI.Element1 = 0;
+MOI.Element2 = 0;
+MOI.Element3 = 0;
+MOI.DecrementMass = true;
+MOI.Tank = {MainTank};
+MOI.Isp = 300;
+MOI.GravitationalAccel = 9.81;
+
+%----------------------------------------
+%---------- Coordinate Systems
+%----------------------------------------
+
+Create CoordinateSystem MarsInertial;
+MarsInertial.Origin = Mars;
+MarsInertial.Axes = BodyInertial;
+
+Create CoordinateSystem SunEcliptic;
+SunEcliptic.Origin = Sun;
+SunEcliptic.Axes = MJ2000Ec;
+
+%----------------------------------------
+%---------- Solvers
+%----------------------------------------
+
+Create DifferentialCorrector DefaultDC;
+DefaultDC.ShowProgress = true;
+DefaultDC.ReportStyle = Normal;
+DefaultDC.ReportFile = 'DifferentialCorrectorDefaultDC.data';
+DefaultDC.MaximumIterations = 25;
+DefaultDC.DerivativeMethod = ForwardDifference;
+DefaultDC.Algorithm = NewtonRaphson;
+
+%----------------------------------------
+%---------- Subscribers
+%----------------------------------------
+
+Create OpenFramesInterface EarthView;
+EarthView.SolverIterations = Current;
+EarthView.UpperLeft = [ -0.00672782874617737 -0.02151755379388448 ];
+EarthView.Size = [ 0.5987767584097859 0.522083805209513 ];
+EarthView.RelativeZOrder = 68;
+EarthView.Maximized = false;
+EarthView.Add = {MAVEN, Earth};
+EarthView.View = {DefaultOrbitView_View};
+EarthView.CoordinateSystem = EarthMJ2000Eq;
+EarthView.DrawObject = [ true true ];
+EarthView.DrawTrajectory = [ true true ];
+EarthView.DrawAxes = [ false false ];
+EarthView.DrawXYPlane = [ false false ];
+EarthView.DrawLabel = [ true true ];
+EarthView.DrawUsePropLabel = [ false false ];
+EarthView.DrawCenterPoint = [ true true ];
+EarthView.DrawEndPoints = [ true true ];
+EarthView.DrawVelocity = [ false false ];
+EarthView.DrawGrid = [ false false ];
+EarthView.DrawLineWidth = [ 2 2 ];
+EarthView.DrawMarkerSize = [ 10 10 ];
+EarthView.DrawFontSize = [ 20 20 ];
+EarthView.Axes = On;
+EarthView.AxesLength = 12756.2726;
+EarthView.AxesLabels = On;
+EarthView.FrameLabel = Off;
+EarthView.XYPlane = On;
+EarthView.EclipticPlane = Off;
+EarthView.EnableStars = On;
+EarthView.StarCatalog = 'inp_StarsHYGv3.txt';
+EarthView.StarCount = 40000;
+EarthView.MinStarMag = -2;
+EarthView.MaxStarMag = 6;
+EarthView.MinStarPixels = 1;
+EarthView.MaxStarPixels = 10;
+EarthView.MinStarDimRatio = 0.5;
+EarthView.ShowPlot = true;
+EarthView.ShowToolbar = true;
+EarthView.SolverIterLastN = 1;
+EarthView.ShowVR = false;
+EarthView.PlaybackTimeScale = 3600;
+EarthView.MultisampleAntiAliasing = On;
+EarthView.MSAASamples = 2;
+EarthView.DrawFontPosition = {'Top-Right', 'Top-Right'};
+
+Create OpenFramesInterface MarsView;
+MarsView.SolverIterations = Current;
+MarsView.UpperLeft = [ 0.4348623853211009 0.101925254813137 ];
+MarsView.Size = [ 0.5987767584097859 0.522083805209513 ];
+MarsView.RelativeZOrder = 158;
+MarsView.Maximized = true;
+MarsView.Add = {MAVEN, Mars, Earth};
+MarsView.View = {Martian};
+MarsView.CoordinateSystem = MarsInertial;
+MarsView.DrawObject = [ true true true ];
+MarsView.DrawTrajectory = [ true true true ];
+MarsView.DrawAxes = [ false false false ];
+MarsView.DrawXYPlane = [ false false false ];
+MarsView.DrawLabel = [ true true true ];
+MarsView.DrawUsePropLabel = [ false false false ];
+MarsView.DrawCenterPoint = [ true false false ];
+MarsView.DrawEndPoints = [ true false false ];
+MarsView.DrawVelocity = [ false false false ];
+MarsView.DrawGrid = [ false false false ];
+MarsView.DrawLineWidth = [ 2 2 2 ];
+MarsView.DrawMarkerSize = [ 10 10 10 ];
+MarsView.DrawFontSize = [ 20 20 20 ];
+MarsView.Axes = On;
+MarsView.AxesLength = 12756.2726;
+MarsView.AxesLabels = On;
+MarsView.FrameLabel = Off;
+MarsView.XYPlane = On;
+MarsView.EclipticPlane = Off;
+MarsView.EnableStars = On;
+MarsView.StarCatalog = 'inp_StarsHYGv3.txt';
+MarsView.StarCount = 40000;
+MarsView.MinStarMag = -2;
+MarsView.MaxStarMag = 6;
+MarsView.MinStarPixels = 1;
+MarsView.MaxStarPixels = 10;
+MarsView.MinStarDimRatio = 0.5;
+MarsView.ShowPlot = true;
+MarsView.ShowToolbar = true;
+MarsView.SolverIterLastN = 1;
+MarsView.ShowVR = false;
+MarsView.PlaybackTimeScale = 3600;
+MarsView.MultisampleAntiAliasing = On;
+MarsView.MSAASamples = 2;
+MarsView.DrawFontPosition = {'Top-Right', 'Top-Right', 'Top-Right'};
+
+Create OpenFramesInterface SolarSystemView;
+SolarSystemView.SolverIterations = Current;
+SolarSystemView.UpperLeft = [ 0.05015290519877676 0.2242355605889015 ];
+SolarSystemView.Size = [ 0.653822629969419 0.6862967157417894 ];
+SolarSystemView.RelativeZOrder = 146;
+SolarSystemView.Maximized = false;
+SolarSystemView.Add = {MAVEN, Earth, Mars, Sun};
+SolarSystemView.View = {Solar};
+SolarSystemView.CoordinateSystem = SunEcliptic;
+SolarSystemView.DrawObject = [ true true true true ];
+SolarSystemView.DrawTrajectory = [ true true true true ];
+SolarSystemView.DrawAxes = [ false false false false ];
+SolarSystemView.DrawXYPlane = [ false false false false ];
+SolarSystemView.DrawLabel = [ true true true true ];
+SolarSystemView.DrawUsePropLabel = [ false false false false ];
+SolarSystemView.DrawCenterPoint = [ true true false false ];
+SolarSystemView.DrawEndPoints = [ true true false false ];
+SolarSystemView.DrawVelocity = [ false false false false ];
+SolarSystemView.DrawGrid = [ false false false false ];
+SolarSystemView.DrawLineWidth = [ 2 2 2 2 ];
+SolarSystemView.DrawMarkerSize = [ 10 10 10 10 ];
+SolarSystemView.DrawFontSize = [ 20 20 20 20 ];
+SolarSystemView.Axes = On;
+SolarSystemView.AxesLength = 12756.2726;
+SolarSystemView.AxesLabels = On;
+SolarSystemView.FrameLabel = Off;
+SolarSystemView.XYPlane = On;
+SolarSystemView.EclipticPlane = Off;
+SolarSystemView.EnableStars = On;
+SolarSystemView.StarCatalog = 'inp_StarsHYGv3.txt';
+SolarSystemView.StarCount = 40000;
+SolarSystemView.MinStarMag = -2;
+SolarSystemView.MaxStarMag = 6;
+SolarSystemView.MinStarPixels = 1;
+SolarSystemView.MaxStarPixels = 10;
+SolarSystemView.MinStarDimRatio = 0.5;
+SolarSystemView.ShowPlot = true;
+SolarSystemView.ShowToolbar = true;
+SolarSystemView.SolverIterLastN = 1;
+SolarSystemView.ShowVR = false;
+SolarSystemView.PlaybackTimeScale = 3600;
+SolarSystemView.MultisampleAntiAliasing = On;
+SolarSystemView.MSAASamples = 2;
+SolarSystemView.DrawFontPosition = {'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right'};
+
+%----------------------------------------
+%---------- User Objects
+%----------------------------------------
+
+Create OpenFramesView DefaultOrbitView_View;
+DefaultOrbitView_View.ViewFrame = CoordinateSystem;
+DefaultOrbitView_View.ViewTrajectory = Off;
+DefaultOrbitView_View.InertialFrame = Off;
+DefaultOrbitView_View.SetDefaultLocation = On;
+DefaultOrbitView_View.DefaultEye = [ 0 0 30000 ];
+DefaultOrbitView_View.DefaultCenter = [ 0 0 0 ];
+DefaultOrbitView_View.DefaultUp = [ 0 0 1 ];
+DefaultOrbitView_View.SetCurrentLocation = On;
+DefaultOrbitView_View.CurrentEye = [ -12602.9063873291 1372.370674133301 30000 ];
+DefaultOrbitView_View.CurrentCenter = [ -12602.9063873291 1372.370674133301 0 ];
+DefaultOrbitView_View.CurrentUp = [ 0 1 0 ];
+DefaultOrbitView_View.FOVy = 45;
+
+Create OpenFramesView MarsView_View;
+MarsView_View.ViewFrame = CoordinateSystem;
+MarsView_View.ViewTrajectory = Off;
+MarsView_View.InertialFrame = Off;
+MarsView_View.SetDefaultLocation = On;
+MarsView_View.DefaultEye = [ 30000 0 0 ];
+MarsView_View.DefaultCenter = [ 0 0 0 ];
+MarsView_View.DefaultUp = [ 0 0 1 ];
+MarsView_View.SetCurrentLocation = Off;
+MarsView_View.FOVy = 45;
+
+Create OpenFramesView EarthView_View;
+EarthView_View.ViewFrame = CoordinateSystem;
+EarthView_View.ViewTrajectory = Off;
+EarthView_View.InertialFrame = Off;
+EarthView_View.SetDefaultLocation = On;
+EarthView_View.DefaultEye = [ 30000 0 0 ];
+EarthView_View.DefaultCenter = [ 0 0 0 ];
+EarthView_View.DefaultUp = [ 0 0 1 ];
+EarthView_View.SetCurrentLocation = On;
+EarthView_View.CurrentEye = [ 0 -2.613126039505005 0 ];
+EarthView_View.CurrentCenter = [ 0 0 0 ];
+EarthView_View.CurrentUp = [ 0 0 1 ];
+EarthView_View.FOVy = 45;
+
+Create OpenFramesView SolarSystemView_View;
+SolarSystemView_View.ViewFrame = CoordinateSystem;
+SolarSystemView_View.ViewTrajectory = Off;
+SolarSystemView_View.InertialFrame = Off;
+SolarSystemView_View.SetDefaultLocation = On;
+SolarSystemView_View.DefaultEye = [ 30000 0 0 ];
+SolarSystemView_View.DefaultCenter = [ 0 0 0 ];
+SolarSystemView_View.DefaultUp = [ 0 0 1 ];
+SolarSystemView_View.SetCurrentLocation = Off;
+SolarSystemView_View.FOVy = 45;
+
+Create OpenFramesView Solar;
+Solar.ViewFrame = Sun;
+Solar.ViewTrajectory = Off;
+Solar.InertialFrame = Off;
+Solar.LookAtFrame = Sun;
+Solar.ShortestAngle = Off;
+Solar.SetDefaultLocation = On;
+Solar.DefaultEye = [ 0 0 500000000 ];
+Solar.DefaultCenter = [ 0 0 0 ];
+Solar.DefaultUp = [ 0 0 1 ];
+Solar.SetCurrentLocation = On;
+Solar.CurrentEye = [ 118039257.9464198 -111591811.8283243 472878421.0728274 ];
+Solar.CurrentCenter = [ -4.470348358154297e-08 0 -2.384185791015625e-07 ];
+Solar.CurrentUp = [ -0.002593613011569098 0.973119042974947 0.2302880834326204 ];
+Solar.FOVy = 45;
+
+Create OpenFramesView Martian;
+Martian.ViewFrame = Mars;
+Martian.ViewTrajectory = Off;
+Martian.InertialFrame = Off;
+Martian.LookAtFrame = Mars;
+Martian.ShortestAngle = Off;
+Martian.SetDefaultLocation = On;
+Martian.DefaultEye = [ 22000 22000 0 ];
+Martian.DefaultCenter = [ 0 0 0 ];
+Martian.DefaultUp = [ 0 0 1 ];
+Martian.SetCurrentLocation = On;
+Martian.CurrentEye = [ 12648.33588491674 27976.91762555283 7725.270905028726 ];
+Martian.CurrentCenter = [ 223.4956542283235 -484.6685520559986 5838.088482364162 ];
+Martian.CurrentUp = [ -0.08833606913336126 -0.02745907998507358 0.9957121761917143 ];
+Martian.FOVy = 45;
+
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+Target 'Target desired B-plane coordinates' DefaultDC {SolveMode = Solve, ExitMode = SaveAndContinue, ShowProgressWindow = true};
+   Propagate 'Prop 3 Days' NearEarth(MAVEN) {MAVEN.ElapsedDays = 3};
+   Propagate 'Prop 12 days to TCM' DeepSpace(MAVEN) {MAVEN.ElapsedDays = 12};
+   Vary 'Vary TCM.V' DefaultDC(TCM.Element1 = 1e-05, {Perturbation = 0.00001, Lower = -10e300, Upper = 10e300, MaxStep = 0.002, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
+   Vary 'Vary TCM.N' DefaultDC(TCM.Element2 = 1e-05, {Perturbation = 0.00001, Lower = -10e300, Upper = 10e300, MaxStep = 0.002, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
+   Vary 'Vary TCM.B' DefaultDC(TCM.Element3 = 1e-05, {Perturbation = 0.00001, Lower = -10e300, Upper = 10e300, MaxStep = 0.002, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
+   Maneuver 'Apply TCM' TCM(MAVEN);
+   Propagate 'Prop 280 Days' DeepSpace(MAVEN) {MAVEN.ElapsedDays = 280};
+   Propagate 'Prop to Mars Periapsis' NearMars(MAVEN) {MAVEN.Mars.Periapsis};
+   Achieve 'Achieve BdotT' DefaultDC(MAVEN.MarsInertial.BdotT = 0, {Tolerance = 0.00001});
+   Achieve 'Achieve BdotR' DefaultDC(MAVEN.MarsInertial.BdotR = -7000, {Tolerance = 0.00001});
+EndTarget;  % For targeter DefaultDC
