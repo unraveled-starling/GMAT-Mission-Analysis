@@ -3,17 +3,14 @@
 *** 
 *** Using Differential Correction
 ***
-*** 3 variables
-*** 2 goals
+*** 1 variables
+*** 1 goals
 ***
 *** Variables:
-***    TCM.Element1
-***    TCM.Element2
-***    TCM.Element3
+***    MOI.Element1
 ***    
 *** Goals:
-***    MAVEN.MarsInertial.BdotT
-***    MAVEN.MarsInertial.BdotR
+***    MAVEN.Mars.RMAG
 ***    
 *** SolverMode:  Solve
 ***    
@@ -22,180 +19,246 @@
 Iteration 1
 Running Nominal Pass
 Variables:
-   TCM.Element1 = 1e-05
-   TCM.Element2 = 1e-05
-   TCM.Element3 = 1e-05
+   MOI.Element1 = -1
    
 Goals and achieved values:
-   MAVEN.MarsInertial.BdotT  Desired: 0 Achieved: 58388.06284805897
-   Tolerance: 1e-05
-   MAVEN.MarsInertial.BdotR  Desired: -7000 Achieved: -19464.69265238821
-   Tolerance: 1e-05
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 611918.9468067443
+   Tolerance: 0.1
    
 ********************************************************
 
 
 Jacobian (Sensitivity matrix):
-   -34734547.56650462   -6527251.938853078
-   10863153.610468   5805162.062175076
-   -17913761.41299915   -4746346.112637548
+   38201836.58235473
 
 
 Inverse Jacobian:
-   -4.455874529451235e-08   -4.978720259959155e-08   3.841643361485701e-10
-   1.029389909356244e-07   2.475478106194516e-07   -4.948091938771063e-08
+   2.617675194343656e-08
 
 
 New scaled variable estimates:
-   TCM.Element1 = 0.001306536054801094
-   TCM.Element2 = 0.00201
-   TCM.Element3 = -0.0002033286353287063
+   MOI.Element1 = -1.015703929456728
    
 Iteration 2
 Running Nominal Pass
 Variables:
-   TCM.Element1 = 0.001306536054801094
-   TCM.Element2 = 0.00201
-   TCM.Element3 = -0.0002033286353287063
+   MOI.Element1 = -1.015703929456728
    
 Goals and achieved values:
-   MAVEN.MarsInertial.BdotT  Desired: 0 Achieved: 38927.17301587023
-   Tolerance: 1e-05
-   MAVEN.MarsInertial.BdotR  Desired: -7000 Achieved: -15322.81506317088
-   Tolerance: 1e-05
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 301273.6453094381
+   Tolerance: 0.1
    
 ********************************************************
 
 
 Jacobian (Sensitivity matrix):
-   -34580574.23331847   -6577843.550839497
-   10806121.06942062   5815770.507781416
-   -17779516.30951502   -4782299.882424194
+   9974182.686163113
 
 
 Inverse Jacobian:
-   -4.504708327171077e-08   -5.028565762190925e-08   8.077330397566567e-10
-   1.03340291897932e-07   2.469939756823771e-07   -5.087426535579433e-08
+   1.002588413973278e-07
 
 
 New scaled variable estimates:
-   TCM.Element1 = 0.002609068397644789
-   TCM.Element2 = 0.00401
-   TCM.Element3 = -0.0004300125697840046
+   MOI.Element1 = -1.044706169982234
    
 Iteration 3
 Running Nominal Pass
 Variables:
-   TCM.Element1 = 0.002609068397644789
-   TCM.Element2 = 0.00401
-   TCM.Element3 = -0.0004300125697840046
+   MOI.Element1 = -1.044706169982234
    
 Goals and achieved values:
-   MAVEN.MarsInertial.BdotT  Desired: 0 Achieved: 19552.51921567451
-   Tolerance: 1e-05
-   MAVEN.MarsInertial.BdotR  Desired: -7000 Achieved: -11192.94398829506
-   Tolerance: 1e-05
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 152602.5831329823
+   Tolerance: 0.1
    
 ********************************************************
 
 
 Jacobian (Sensitivity matrix):
-   -34428616.0705964   -6628289.16282724
-   10749825.69916792   5826463.163646076
-   -17647075.49406558   -4818221.110139893
+   2627353.957510786
 
 
 Inverse Jacobian:
-   -4.553512536476939e-08   -5.077670206355564e-08   1.239335784315782e-09
-   1.037291014207939e-07   2.464123717280942e-07   -5.226698113684933e-08
+   3.806110696053387e-07
 
 
 New scaled variable estimates:
-   TCM.Element1 = 0.003917314189615871
-   TCM.Element2 = 0.00601
-   TCM.Element3 = -0.0006702731566336493
+   MOI.Element1 = -1.098221069537751
    
 Iteration 4
 Running Nominal Pass
 Variables:
-   TCM.Element1 = 0.003917314189615871
-   TCM.Element2 = 0.00601
-   TCM.Element3 = -0.0006702731566336493
+   MOI.Element1 = -1.098221069537751
    
 Goals and achieved values:
-   MAVEN.MarsInertial.BdotT  Desired: 0 Achieved: 274.9158872581434
-   Tolerance: 1e-05
-   MAVEN.MarsInertial.BdotR  Desired: -7000 Achieved: -7074.072132171591
-   Tolerance: 1e-05
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 78734.8109324814
+   Tolerance: 0.1
    
 ********************************************************
 
 
 Jacobian (Sensitivity matrix):
-   -34260223.45630079   -6679735.68571042
-   10687652.53622214   5836748.487548447
-   -17506404.04097562   -4854686.498003957
+   725043.9650902989
 
 
 Inverse Jacobian:
-   -4.605542760536226e-08   -5.130228614802472e-08   1.688995204386725e-09
-   1.041242106381115e-07   2.458338837354516e-07   -5.369072886002674e-08
+   1.379226706445943e-06
 
 
 New scaled variable estimates:
-   TCM.Element1 = 0.003937688260651702
-   TCM.Element2 = 0.006042313253443063
-   TCM.Element3 = -0.000674714475013347
+   MOI.Element1 = -1.19026350302545
    
 Iteration 5
 Running Nominal Pass
 Variables:
-   TCM.Element1 = 0.003937688260651702
-   TCM.Element2 = 0.006042313253443063
-   TCM.Element3 = -0.000674714475013347
+   MOI.Element1 = -1.19026350302545
    
 Goals and achieved values:
-   MAVEN.MarsInertial.BdotT  Desired: 0 Achieved: -0.01474506293948252
-   Tolerance: 1e-05
-   MAVEN.MarsInertial.BdotR  Desired: -7000 Achieved: -7000.034604914259
-   Tolerance: 1e-05
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 42013.31946684425
+   Tolerance: 0.1
    
 ********************************************************
 
 
 Jacobian (Sensitivity matrix):
-   -34257509.28970649   -6678421.661581797
-   10686814.94043387   5836239.20448872
-   -17504279.9134131   -4854144.555145012
+   219528.8874048856
 
 
 Inverse Jacobian:
-   -4.605749639418362e-08   -5.129617366471298e-08   1.692294434490018e-09
-   1.041319473137035e-07   2.458287625835236e-07   -5.371113032579078e-08
+   4.555209165505684e-06
 
 
 New scaled variable estimates:
-   TCM.Element1 = 0.003937691185008127
-   TCM.Element2 = 0.006042321003961006
-   TCM.Element3 = -0.0006747163087294188
+   MOI.Element1 = -1.290263503025451
    
 Iteration 6
 Running Nominal Pass
 Variables:
-   TCM.Element1 = 0.003937691185008127
-   TCM.Element2 = 0.006042321003961006
-   TCM.Element3 = -0.0006747163087294188
+   MOI.Element1 = -1.290263503025451
    
 Goals and achieved values:
-   MAVEN.MarsInertial.BdotT  Desired: 0 Achieved: -4.043046146762208e-06
-   Tolerance: 1e-05
-   MAVEN.MarsInertial.BdotR  Desired: -7000 Achieved: -7000.000006597889
-   Tolerance: 1e-05
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 27270.11308105609
+   Tolerance: 0.1
+   
+********************************************************
+
+
+Jacobian (Sensitivity matrix):
+   99007.59231568371
+
+
+Inverse Jacobian:
+   1.010023551336871e-05
+
+
+New scaled variable estimates:
+   MOI.Element1 = -1.390263503025451
+   
+Iteration 7
+Running Nominal Pass
+Variables:
+   MOI.Element1 = -1.390263503025451
+   
+Goals and achieved values:
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 19819.15302120753
+   Tolerance: 0.1
+   
+********************************************************
+
+
+Jacobian (Sensitivity matrix):
+   56068.8187713822
+
+
+Inverse Jacobian:
+   1.783522503082239e-05
+
+
+New scaled variable estimates:
+   MOI.Element1 = -1.490263503025451
+   
+Iteration 8
+Running Nominal Pass
+Variables:
+   MOI.Element1 = -1.490263503025451
+   
+Goals and achieved values:
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 15325.83034725862
+   Tolerance: 0.1
+   
+********************************************************
+
+
+Jacobian (Sensitivity matrix):
+   36005.66823461122
+
+
+Inverse Jacobian:
+   2.777340482848555e-05
+
+
+New scaled variable estimates:
+   MOI.Element1 = -1.582633135650727
+   
+Iteration 9
+Running Nominal Pass
+Variables:
+   MOI.Element1 = -1.582633135650727
+   
+Goals and achieved values:
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 12516.43411900254
+   Tolerance: 0.1
+   
+********************************************************
+
+
+Jacobian (Sensitivity matrix):
+   25689.5737549712
+
+
+Inverse Jacobian:
+   3.892629786457587e-05
+
+
+New scaled variable estimates:
+   MOI.Element1 = -1.60273600399445
+   
+Iteration 10
+Running Nominal Pass
+Variables:
+   MOI.Element1 = -1.60273600399445
+   
+Goals and achieved values:
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 12016.91672439414
+   Tolerance: 0.1
+   
+********************************************************
+
+
+Jacobian (Sensitivity matrix):
+   24034.76906656578
+
+
+Inverse Jacobian:
+   4.160639102586915e-05
+
+
+New scaled variable estimates:
+   MOI.Element1 = -1.603439847844469
+   
+Iteration 11
+Running Nominal Pass
+Variables:
+   MOI.Element1 = -1.603439847844469
+   
+Goals and achieved values:
+   MAVEN.Mars.RMAG  Desired: 12000 Achieved: 12000.01965256861
+   Tolerance: 0.1
    
 ********************************************************
 
 
 ********************************************************
-*** Targeting Completed in 6 iterations
+*** Targeting Completed in 11 iterations
 ********************************************************
 
