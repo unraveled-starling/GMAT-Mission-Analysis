@@ -1,0 +1,79 @@
+******  Changes made to the mission will not be reflected ******
+******  in the data displayed until the mission is rerun  ******
+
+        Maneuver Command: Apply MOI
+        Spacecraft       : MAVEN
+        Coordinate System: EarthMJ2000Eq
+
+        Time System   Gregorian                     Modified Julian  
+        ----------------------------------------------------------------------    
+        UTC Epoch:    22 Sep 2014 00:10:40.876      26922.5074175443
+        TAI Epoch:    22 Sep 2014 00:11:15.876      26922.5078226369
+        TT  Epoch:    22 Sep 2014 00:11:48.060      26922.5081951369
+        TDB Epoch:    22 Sep 2014 00:11:48.058      26922.5081951182
+
+        Cartesian State                       Keplerian State
+        ---------------------------           -------------------------------- 
+        X  =  -93121081.089142 km             SMA  =  -444.17547818100 km
+        Y  =  -183148469.80299 km             ECC  =   466252.40915007
+        Z  =  -85617973.277946 km             INC  =   26.920549789809 deg
+        VX =   20.662554363809 km/sec         RAAN =   7.8994990029338 deg
+        VY =  -18.764085860376 km/sec         AOP  =   216.66371963849 deg
+        VZ =  -10.879594823238 km/sec         TA   =   21.501547527109 deg
+                                              MA   =   10523827.961383 deg
+                                              HA   =   22.024704167178 deg
+
+        Spherical State                       Other Orbit Data
+        ---------------------------           --------------------------------
+        RMAG =   222587814.31743 km           Mean Motion        =   6.744302167e-02 deg/sec
+        RA   =  -116.95087156077 deg          Orbit Energy       =   448.69703650949 km^2/s^2
+        DEC  =  -22.621893785369 deg          C3                 =   897.39407301899 km^2/s^2
+        VMAG =   29.956596177316 km/s         Semilatus Rectum   =    96559888644012 km   
+        AZI  =   104.99411898789 deg          Angular Momentum   =   6203935383.6653 km^2/s
+        VFPA =   68.498497513669 deg          Beta Angle         =  -3.6391434580982 deg  
+        RAV  =  -42.243227404801 deg          Periapsis Altitude =   207091064.47550 km   
+        DECV =  -21.295533879840 deg          VelPeriapsis       =   29.956600648587 km/s
+
+        Planetodetic Properties               Hyperbolic Parameters
+        ---------------------------           --------------------------------
+        LST       =   243.26891096796 deg     BdotT          =   198188209.36645 km   
+        MHA       =   3.4555289426353 deg     BdotR          =   60091333.648693 km   
+        Latitude  =  -22.657254406347 deg     B Vector Angle =   16.867480538245 deg  
+        Longitude =  -120.18661797468 deg     B Vector Mag   =   207097886.78680 km   
+        Altitude  =   222581439.34982 km      DLA            =  -21.295511292312 deg  
+                                              RLA            =  -42.243147449488 deg  
+
+
+        Spacecraft Properties 
+        ------------------------------
+        Cd                    =   2.200000
+        Drag area             =   15.00000 m^2
+        Cr                    =   1.800000
+        Reflective (SRP) area =   1.000000 m^2
+        Dry mass              =   850.00000000000 kg
+        Total mass            =   1485.6231623958 kg
+        SPADDragScaleFactor   =   1.000000
+        SPADSRPScaleFactor    =   1.000000
+
+        Tank masses:
+           MainTank:              635.62316239583 kg
+
+
+
+        Maneuver Summary
+        -----------------
+        Impulsive Burn:     MOI
+        Spacecraft:         MAVEN
+        Origin:             Mars
+        Axes:               VNB
+        Delta V Vector:
+           Element 1:   -1.6034398478445 km/s
+           Element 2:    0.0000000000000 km/s
+           Element 3:    0.0000000000000 km/s
+
+        Mass depletion from MainTank:  
+           Delta V:        1.6034398478445 km/s
+           Isp:            300.00000000000 s
+           Mass change:   -1076.0639630171 kg
+
+

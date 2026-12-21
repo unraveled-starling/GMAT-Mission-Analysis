@@ -1,0 +1,60 @@
+******  Changes made to the mission will not be reflected ******
+******  in the data displayed until the mission is rerun  ******
+
+        Achieve Command: Achieve RMAG
+        Spacecraft       : MAVEN
+        Coordinate System: EarthMJ2000Eq
+
+        Time System   Gregorian                     Modified Julian  
+        ----------------------------------------------------------------------    
+        UTC Epoch:    22 Sep 2014 03:10:54.738      26922.6325779881
+        TAI Epoch:    22 Sep 2014 03:11:29.738      26922.6329830807
+        TT  Epoch:    22 Sep 2014 03:12:01.922      26922.6333555807
+        TDB Epoch:    22 Sep 2014 03:12:01.921      26922.6333555620
+
+        Cartesian State                       Keplerian State
+        ---------------------------           -------------------------------- 
+        X  =  -92852689.207520 km             SMA  =  -370.08182287132 km
+        Y  =  -183346883.71425 km             ECC  =   581224.36684890
+        Z  =  -85723411.354254 km             INC  =   24.441217045056 deg
+        VX =   25.263255769758 km/sec         RAAN =   356.54074624847 deg
+        VY =  -19.328998971942 km/sec         AOP  =   233.50588471006 deg
+        VZ =  -8.0759886698658 km/sec         TA   =   14.991833978478 deg
+                                              MA   =   8918046.5562344 deg
+                                              HA   =   15.165862708548 deg
+
+        Spherical State                       Other Orbit Data
+        ---------------------------           --------------------------------
+        RMAG =   222679601.47936 km           Mean Motion        =   8.867929990e-02 deg/sec
+        RA   =  -116.85910328864 deg          Orbit Energy       =   538.53015315291 km^2/s^2
+        DEC  =  -22.641444372864 deg          C3                 =   1077.0603063058 km^2/s^2
+        VMAG =   32.818651500958 km/s         Semilatus Rectum   =   1.250216945e+14 km   
+        AZI  =   99.457890615929 deg          Angular Momentum   =   7059299016.6872 km^2/s
+        VFPA =   75.008191521702 deg          Beta Angle         =   1.4109305320601 deg  
+        RAV  =  -37.419720085949 deg          Periapsis Altitude =   215093824.96255 km   
+        DECV =  -14.245622152067 deg          VelPeriapsis       =   32.818653422857 km/s
+
+        Planetodetic Properties               Hyperbolic Parameters
+        ---------------------------           --------------------------------
+        LST       =   243.36073485099 deg     BdotT          =   202037346.93013 km   
+        MHA       =   48.636652363231 deg     BdotR          =   73818473.487003 km   
+        Latitude  =  -22.676609239054 deg     B Vector Angle =   20.070809117911 deg  
+        Longitude =  -165.27591751224 deg     B Vector Mag   =   215100573.18035 km   
+        Altitude  =   222673226.51688 km      DLA            =  -14.245597073180 deg  
+                                              RLA            =  -37.419649268829 deg  
+
+
+        Spacecraft Properties 
+        ------------------------------
+        Cd                    =   2.200000
+        Drag area             =   15.00000 m^2
+        Cr                    =   1.800000
+        Reflective (SRP) area =   1.000000 m^2
+        Dry mass              =   850.00000000000 kg
+        Total mass            =   1485.6231623958 kg
+        SPADDragScaleFactor   =   1.000000
+        SPADSRPScaleFactor    =   1.000000
+
+        Tank masses:
+           MainTank:              635.62316239583 kg
+

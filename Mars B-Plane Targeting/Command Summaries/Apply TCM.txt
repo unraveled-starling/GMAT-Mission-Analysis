@@ -1,0 +1,79 @@
+******  Changes made to the mission will not be reflected ******
+******  in the data displayed until the mission is rerun  ******
+
+        Maneuver Command: Apply TCM
+        Spacecraft       : MAVEN
+        Coordinate System: EarthMJ2000Eq
+
+        Time System   Gregorian                     Modified Julian  
+        ----------------------------------------------------------------------    
+        UTC Epoch:    03 Dec 2013 20:26:24.315      26630.3516703125
+        TAI Epoch:    03 Dec 2013 20:26:59.315      26630.3520754051
+        TT  Epoch:    03 Dec 2013 20:27:31.499      26630.3524479051
+        TDB Epoch:    03 Dec 2013 20:27:31.498      26630.3524478953
+
+        Cartesian State                       Keplerian State
+        ---------------------------           -------------------------------- 
+        X  =  -4311128.1120140 km             SMA  =  -33264.349277231 km
+        Y  =  -1483661.7831393 km             ECC  =   5.0790608324063
+        Z  =   973894.15809105 km             INC  =   26.724486372750 deg
+        VX =  -3.1950852379416 km/sec         RAAN =   44.094455341243 deg
+        VY =  -1.2183757026312 km/sec         AOP  =   52.994896009985 deg
+        VZ =   0.6788206947494 km/sec         TA   =   99.326050824254 deg
+                                              MA   =   7852.1166521124 deg
+                                              HA   =   230.18867125066 deg
+
+        Spherical State                       Other Orbit Data
+        ---------------------------           --------------------------------
+        RMAG =   4662139.8215958 km           Mean Motion        =   1.040639579e-04 deg/sec
+        RA   =  -161.00925229697 deg          Orbit Energy       =   5.9914059670609 km^2/s^2
+        DEC  =   12.057559802178 deg          C3                 =   11.982811934122 km^2/s^2
+        VMAG =   3.4862309972368 km/s         Semilatus Rectum   =   824851.37673457 km   
+        AZI  =   114.03048363956 deg          Angular Momentum   =   573398.74689284 km^2/s
+        VFPA =   2.0217527666634 deg          Beta Angle         =  -8.8853215842007 deg  
+        RAV  =  -159.12674664389 deg          Periapsis Altitude =   129309.16795224 km   
+        DECV =   11.228062204162 deg          VelPeriapsis       =   4.2258835493328 km/s
+
+        Planetodetic Properties               Hyperbolic Parameters
+        ---------------------------           --------------------------------
+        LST       =   199.16324268846 deg     BdotT          =   157087.43276799 km   
+        MHA       =   19.425145454938 deg     BdotR          =  -52551.715137238 km   
+        Latitude  =   11.984186928430 deg     B Vector Angle =  -18.497046294335 deg  
+        Longitude =   179.73809723352 deg     B Vector Mag   =   165644.63256473 km   
+        Altitude  =   4655762.6057807 km      DLA            =   11.225102150439 deg  
+                                              RLA            =  -159.12009736057 deg  
+
+
+        Spacecraft Properties 
+        ------------------------------
+        Cd                    =   2.200000
+        Drag area             =   15.00000 m^2
+        Cr                    =   1.800000
+        Reflective (SRP) area =   1.000000 m^2
+        Dry mass              =   850.00000000000 kg
+        Total mass            =   2561.6871254130 kg
+        SPADDragScaleFactor   =   1.000000
+        SPADSRPScaleFactor    =   1.000000
+
+        Tank masses:
+           MainTank:              1711.6871254130 kg
+
+
+
+        Maneuver Summary
+        -----------------
+        Impulsive Burn:     TCM
+        Spacecraft:         MAVEN
+        Origin:             Earth
+        Axes:               VNB
+        Delta V Vector:
+           Element 1:    0.0039376911698 km/s
+           Element 2:    0.0060423210189 km/s
+           Element 3:   -0.0006747162703 km/s
+
+        Mass depletion from MainTank:  
+           Delta V:        0.0072436383876 km/s
+           Isp:            300.00000000000 s
+           Mass change:   -6.3128745870442 kg
+
+
