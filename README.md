@@ -14,12 +14,7 @@ B-plane targeting, trajectory correction manoeuvres, differential correction and
 ### 02. Optimal Lunar Flyby Trajectory Design Using Multiple Shooting
 Multiple-shooting optimisation, control-point constraints, trajectory continuity and mission optimisation.
 
-[View Project](./02_Optimal_Lunar_Flyby/)
-
-### 03. Electric Propulsion-Based Spacecraft Trajectory Simulation
-Electric propulsion system modelling, spacecraft hardware configuration and finite-burn manoeuvres.
-
-[View Project](./03_Electric_Propulsion/)
+[View Project](https://github.com/unraveled-starling/GMAT-Mission-Analysis/tree/main/Optimal%20Lunar%20Fly-by)
 
 ## Software
 
