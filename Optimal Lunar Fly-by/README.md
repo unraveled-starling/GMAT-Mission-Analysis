@@ -1,28 +1,29 @@
 # Optimal Lunar Flyby Trajectory Design Using Multiple Shooting
 
-**Software:** NASA General Mission Analysis Tool (GMAT)
-
-**Status:** Planned
+**Software:** NASA General Mission Analysis Tool (GMAT)  
+**Status:** Ongoing — December 2026
 
 ## Overview
 
-Trajectory optimisation for a lunar flyby using the multiple-shooting method.
+Study of lunar flyby trajectory design using multiple shooting and nonlinear optimisation in NASA GMAT.
 
-## Objectives
+## Work Implemented So Far
 
-- Configure Moon-centred coordinate systems.
-- Implement multiple-shooting trajectory optimisation.
-- Configure control points, trajectory segments and patch constraints.
-- Apply mission constraints and a cost function.
+- Configured and executed the reference GMAT mission script.
+- Examined forward- and backward-propagated trajectory segments.
+- Executed targeting and optimisation sequences.
+- Obtained position, velocity, and periapsis error plots, along with trajectory and convergence visualisations.
 
-## Methodology
+## Current Focus
 
-To be documented following implementation.
+Understanding the multiple-shooting formulation, patch-point constraints, differential correction, and optimisation process before proceeding with further modifications.
 
-## Results
+## Files
 
-To be added following simulation.
+- GMAT mission script
+- Trajectory visualisation
+- Convergence and error plots
 
-## References
+## Reference
 
-NASA GMAT — Tutorial 9: Optimal Lunar Flyby using Multiple Shooting.
+Based on NASA GMAT — Tutorial 9: Optimal Lunar Flyby Using Multiple Shooting.
