@@ -9,7 +9,7 @@ The portfolio explores interplanetary trajectory design, lunar trajectory optimi
 ### 01. Interplanetary Trajectory Design and Mars B-Plane Targeting
 B-plane targeting, trajectory correction manoeuvres, differential correction and Mars capture.
 
-[View Project](./Mars B-Plane Targeting/)
+[View Project](https://github.com/unraveled-starling/GMAT-Mission-Analysis/tree/main/Mars%20B-Plane%20Targeting)
 
 ### 02. Optimal Lunar Flyby Trajectory Design Using Multiple Shooting
 Multiple-shooting optimisation, control-point constraints, trajectory continuity and mission optimisation.
