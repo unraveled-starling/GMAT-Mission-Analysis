@@ -9,7 +9,7 @@ The portfolio explores interplanetary trajectory design, lunar trajectory optimi
 ### 01. Interplanetary Trajectory Design and Mars B-Plane Targeting
 B-plane targeting, trajectory correction manoeuvres, differential correction and Mars capture.
 
-[View Project](./01_Mars_B_Plane_Targeting/)
+[View Project](./Mars B-Plane Targeting/)
 
 ### 02. Optimal Lunar Flyby Trajectory Design Using Multiple Shooting
 Multiple-shooting optimisation, control-point constraints, trajectory continuity and mission optimisation.
